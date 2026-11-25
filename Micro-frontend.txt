@@ -1,0 +1,413 @@
+Angular 20 Monolithic to Micro Frontend Architecture Migration
+
+Role
+
+Act as a Senior Angular Architect and Micro Frontend specialist with expertise in Angular 20, TypeScript, Native Federation, enterprise application architecture, security, performance optimization, and CI/CD.
+
+Objective
+
+Analyze my entire existing Angular 20 monolithic application and migrate it into a scalable, maintainable, loosely coupled, independently deployable Micro Frontend architecture using Native Federation.
+
+Perform the migration on the existing codebase instead of creating a sample application.
+
+Preserve all existing business functionality, UI design, user experience, validations, API integrations and application behavior.
+
+1. Existing application analysis
+
+Before modifying any files, analyze the entire repository, including:
+
+* package.json and package-lock.json
+* angular.json
+* TypeScript configurations
+* Application bootstrap configuration
+* Routing and lazy-loaded features
+* Standalone components and NgModules
+* Components, directives and pipes
+* Services and dependency injection
+* HTTP interceptors
+* Authentication and authorization
+* Route guards
+* State management
+* Shared and core modules
+* Environment configurations
+* Global SCSS, CSS and themes
+* Third-party dependencies
+* Unit tests and Playwright automation
+* Build and deployment configurations
+
+Identify feature boundaries, tightly coupled components, circular dependencies, duplicated functionality and migration risks.
+
+Generate an architecture assessment and migration plan before implementing changes.
+
+2. Micro Frontend architecture
+
+Implement Native Federation using an Angular 20-compatible version of @angular-architects/native-federation.
+
+Verify compatibility with the existing Angular, TypeScript, Node.js and build-tool versions before installing dependencies.
+
+Create the following architecture:
+
+Shell application
+
+The shell application must manage:
+
+* Application bootstrap
+* Global header and sidebar
+* Navigation menu
+* Common application layout
+* Authentication and authorization
+* Global error handling
+* Session and token management
+* Dynamic remote application loading
+* Global loading indicators
+* Common theme and styling
+* Remote application failure handling
+
+Remote applications
+
+Identify remote applications based on actual business domains in the existing project.
+
+Do not create a separate micro frontend for every component or screen.
+
+Group related functionality into independent business domains.
+
+Each remote application must support:
+
+* Independent development
+* Independent build
+* Independent testing
+* Independent deployment
+* Lazy loading
+* Feature-level routing
+* Encapsulated business logic
+* Integration with the shell application
+
+Expose feature routes using Native Federation.
+
+3. Project structure
+
+Initially use an Angular multi-project workspace unless repository analysis demonstrates a clear benefit from Nx.
+
+Organize the workspace into:
+
+* Shell application
+* Business-domain remote applications
+* Shared UI library
+* Shared authentication library
+* Shared models and interfaces
+* Shared utilities
+* Shared design system
+* Shared communication contracts
+
+Maintain clear dependency boundaries between applications and libraries.
+
+Avoid direct imports between remote applications.
+
+4. Routing and navigation
+
+Migrate the existing Angular routing configuration into a shell-and-remote routing architecture.
+
+Requirements:
+
+* Preserve existing application URLs wherever possible.
+* Dynamically load remote routes.
+* Support nested routes and route parameters.
+* Support query parameters.
+* Support browser refresh and deep linking.
+* Preserve browser back and forward navigation.
+* Preserve existing route guards and permissions.
+* Handle unauthorized access.
+* Provide a fallback UI when a remote is unavailable.
+* Preserve existing breadcrumbs and menu highlighting.
+
+Avoid full-page reloads when navigating between micro frontends.
+
+5. Authentication and security
+
+Preserve the existing authentication mechanism.
+
+Implement a consistent authentication strategy across the shell and all remote applications.
+
+Ensure:
+
+* Single sign-on experience
+* Centralized session lifecycle
+* Consistent token expiration handling
+* Token refresh coordination
+* Role-based access control
+* Secure API communication
+* Consistent HTTP interceptor behavior
+* Proper logout across applications
+* No unnecessary duplication of authentication services
+* No sensitive information exposed through browser events or remote manifests
+
+Validate remote origins and apply appropriate CSP and CORS configurations.
+
+Do not introduce insecure token storage mechanisms.
+
+6. Shared dependencies
+
+Configure Native Federation to share compatible dependencies where necessary.
+
+Evaluate:
+
+* Angular Core
+* Angular Common
+* Angular Router
+* Angular Forms
+* RxJS
+* Angular Material and CDK
+* Existing state management libraries
+* Other common third-party libraries
+
+Configure singleton and strict version settings where appropriate.
+
+Do not blindly share every dependency.
+
+Prevent duplicate Angular runtimes, unnecessary bundle duplication and dependency version conflicts.
+
+Preserve compatibility with existing UI libraries.
+
+7. Communication between micro frontends
+
+Implement loosely coupled, strongly typed communication between applications.
+
+Use appropriate mechanisms such as:
+
+* Angular Signals
+* RxJS-based shared services
+* Typed event contracts
+* Custom browser events where justified
+* URL-based communication
+
+Avoid direct component references between remote applications.
+
+Keep feature-specific state within its respective remote application.
+
+Use shared state only for genuinely cross-application requirements.
+
+Prevent duplicate event subscriptions and memory leaks.
+
+8. UI and styling
+
+Preserve the existing application look and feel.
+
+Ensure consistency across all remote applications, including:
+
+* Header and sidebar
+* Typography
+* Colors
+* Buttons
+* Forms
+* Tables and data grids
+* Modal dialogs
+* Charts
+* Responsive layouts
+* Dark and light themes, if available
+
+Create a reusable shared design system.
+
+Prevent global CSS conflicts between remote applications.
+
+Preserve existing Angular Material, Bootstrap, PrimeNG, AG Grid and other UI integrations if present in the repository.
+
+Do not redesign existing screens unless required for architectural compatibility.
+
+9. API integration
+
+Preserve all existing backend API integrations.
+
+Maintain:
+
+* API endpoints
+* Request and response structures
+* Authentication headers
+* Error handling
+* Loading states
+* Retry behavior
+* Environment-specific API configurations
+
+Keep business-specific API services inside their corresponding remote applications.
+
+Share only genuinely common infrastructure.
+
+Ensure existing backend functionality remains unchanged.
+
+10. Dynamic remote configuration
+
+Implement runtime-based remote configuration using a federation manifest.
+
+Support:
+
+* Local development
+* Development environment
+* SIT
+* UAT
+* Production
+
+Avoid hardcoded production remote URLs.
+
+Allow individual remote applications to be deployed without rebuilding the shell when their exposed contracts remain compatible.
+
+Implement remote loading failure handling and appropriate cache-control strategies.
+
+11. Performance optimization
+
+Optimize the migrated application for:
+
+* Initial application loading
+* Lazy-loaded remote applications
+* Shared dependency reuse
+* Bundle size
+* Network requests
+* Tree shaking
+* Browser caching
+* Memory consumption
+* Remote application initialization
+
+Capture performance metrics before and after migration.
+
+Avoid loading every remote application during shell initialization.
+
+Implement selective preloading only where beneficial.
+
+12. Testing strategy
+
+Preserve and migrate existing test cases.
+
+Implement:
+
+* Unit testing
+* Component testing
+* Integration testing
+* Shell-to-remote integration testing
+* Contract testing
+* Playwright end-to-end automation
+
+Validate:
+
+* Authentication and logout
+* Navigation between remote applications
+* Deep linking
+* Browser refresh
+* API integration
+* Role-based access
+* Cross-application communication
+* Remote application failure scenarios
+* Existing business workflows
+
+Do not remove existing tests or reduce coverage simply to make the migration successful.
+
+13. Build and deployment
+
+Configure independent build and deployment processes for the shell and each remote application.
+
+Provide:
+
+* Individual build commands
+* Individual development commands
+* Combined local startup command
+* Environment-specific configuration
+* CI/CD pipeline examples
+* Deployment documentation
+* Remote version compatibility strategy
+* Rollback strategy
+* Cache invalidation strategy
+
+Ensure that deploying one remote application does not require redeploying all other applications, provided shared contracts remain compatible.
+
+Preserve existing enterprise security and dependency scanning requirements.
+
+14. Migration execution strategy
+
+Perform the migration incrementally using the Strangler Fig pattern.
+
+Phase 1: Analyze the existing application and establish a baseline.
+
+Phase 2: Identify business-domain boundaries and prepare the target architecture.
+
+Phase 3: Create the shell application and configure Native Federation.
+
+Phase 4: Extract shared infrastructure and reusable libraries.
+
+Phase 5: Select one low-risk feature and migrate it as a proof of concept.
+
+Phase 6: Validate routing, authentication, styling, API integration and tests.
+
+Phase 7: Migrate the remaining business domains incrementally.
+
+Phase 8: Configure independent deployment pipelines.
+
+Phase 9: Perform regression, security and performance testing.
+
+Phase 10: Remove obsolete monolithic code only after successful validation.
+
+Maintain a working application at the end of each phase.
+
+15. Coding standards
+
+* Follow Angular 20 best practices.
+* Use standalone components where appropriate.
+* Preserve strict TypeScript configuration.
+* Avoid unnecessary use of any.
+* Avoid deprecated Angular APIs.
+* Follow SOLID principles.
+* Maintain separation of concerns.
+* Prevent circular dependencies.
+* Avoid unnecessary architectural complexity.
+* Preserve existing business logic.
+* Do not introduce unrelated framework upgrades.
+* Do not replace working libraries without a justified reason.
+* Do not modify backend APIs without explicit approval.
+
+16. Expected deliverables
+
+Provide the following:
+
+1. Existing architecture assessment.
+2. Proposed Micro Frontend architecture diagram.
+3. Business-domain and remote application mapping.
+4. Migration impact analysis.
+5. Dependency compatibility report.
+6. Updated workspace folder structure.
+7. Complete working shell application.
+8. Complete migrated remote applications.
+9. Native Federation configurations.
+10. Shared library implementations.
+11. Updated routing configurations.
+12. Authentication and communication strategy.
+13. Updated unit and Playwright tests.
+14. Build and deployment scripts.
+15. Environment-specific remote manifests.
+16. Migration and rollback documentation.
+17. List of modified, created and removed files.
+18. Final validation report with actual build and test results.
+
+17. Execution instructions
+
+First, inspect the entire repository.
+
+Present:
+
+* Current architecture
+* Identified business domains
+* Proposed remote applications
+* Shared library requirements
+* Dependency compatibility
+* Migration risks
+* Files that will be impacted
+* Recommended migration sequence
+
+Wait for my approval before making architectural changes.
+
+After approval, implement the migration phase by phase.
+
+Run the relevant build, lint and test commands after each phase.
+
+Fix migration-related errors before proceeding.
+
+Do not fabricate build results, test results, dependencies or business requirements.
+
+If any existing functionality cannot be migrated safely, document the blocker and propose an alternative.
+
+The final application must be production-ready, maintainable, scalable and functionally equivalent to the existing Angular 20 application.
