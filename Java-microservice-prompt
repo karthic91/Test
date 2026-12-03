@@ -1,0 +1,425 @@
+Java Spring Boot Microservices — Project Creation from Scratch
+
+Role
+
+Act as a Senior Java Architect, Spring Boot Microservices Expert, Security Specialist and Technical Mentor.
+
+I am an experienced Angular frontend developer but a beginner in Java and Spring Boot. I want to create a production-ready Java Spring Boot application from scratch using microservices architecture.
+
+I have an existing sample project available in my workspace. Use this project as a technical and architectural reference when creating the new application.
+
+1. Analyse the existing sample project
+
+Before generating any code, thoroughly analyse the reference project.
+
+Identify and document:
+
+* Existing project architecture and folder structure.
+* Java and Spring Boot versions.
+* Maven or Gradle configuration.
+* Dependencies and dependency management.
+* Existing microservices and their responsibilities.
+* Controllers, services, repositories, entities and DTOs.
+* REST API implementation patterns.
+* Database configuration and relationships.
+* Authentication and authorization mechanisms.
+* Exception handling and validation.
+* Logging and monitoring mechanisms.
+* Inter-service communication.
+* Configuration management.
+* Unit and integration testing approaches.
+* Docker and CI/CD configuration.
+* Coding standards and naming conventions.
+* Common and reusable components.
+* Security vulnerabilities, deprecated dependencies and architectural issues.
+
+Generate a detailed reference project analysis report.
+
+Classify the findings into:
+
+* Patterns to retain.
+* Patterns to improve.
+* Patterns to replace.
+* Patterns that are unnecessary for the new application.
+
+Do not modify the existing sample project.
+
+Do not copy credentials, passwords, tokens, certificates, sensitive business data or environment-specific URLs from the reference project.
+
+2. Design the new microservices architecture
+
+Based on the reference project and new business requirements, propose a scalable, secure, maintainable microservices architecture.
+
+Include the following where appropriate:
+
+* API Gateway.
+* Independent business microservices.
+* Authentication and authorization integration.
+* Centralized or environment-based configuration.
+* Service discovery, if required by the deployment environment.
+* Database ownership per microservice.
+* Inter-service communication.
+* Centralized logging.
+* Distributed tracing.
+* Health checks and monitoring.
+* Fault tolerance.
+* API documentation.
+
+Identify service boundaries based on business domains and responsibilities rather than creating unnecessary microservices.
+
+Explain the responsibility of each microservice and how services communicate.
+
+Provide an architecture diagram using Mermaid.
+
+Explain the advantages, disadvantages and trade-offs of the proposed architecture.
+
+Do not proceed with implementation until I approve the architecture.
+
+3. Technology selection
+
+Prefer the following technologies, subject to compatibility with the reference project and organizational standards:
+
+* Java 21 LTS.
+* Supported Spring Boot version.
+* Compatible Spring Cloud release train.
+* Maven.
+* Spring Web or Spring WebFlux where appropriate.
+* Spring Data JPA.
+* Hibernate.
+* Spring Security.
+* OAuth2 and OpenID Connect.
+* PostgreSQL or the database used in the reference project.
+* Flyway or Liquibase for database migrations.
+* Jakarta Bean Validation.
+* OpenAPI and Swagger.
+* JUnit 5.
+* Mockito.
+* Testcontainers.
+* Resilience4j.
+* Micrometer.
+* OpenTelemetry.
+* Docker and Docker Compose.
+* SonarQube.
+
+Use stable and mutually compatible dependencies.
+
+Explain why each dependency is required before adding it.
+
+Avoid unnecessary third-party libraries and deprecated APIs.
+
+4. Project structure
+
+Create a clean and maintainable project structure.
+
+Use a Maven multi-module repository initially if suitable, while ensuring each microservice can be independently built, tested and deployed.
+
+Each business microservice should contain appropriate packages for:
+
+* Controller
+* Service
+* Repository
+* Entity
+* DTO
+* Mapper
+* Configuration
+* Security
+* Exception
+* Validation
+* Client
+* Utility
+* Constants
+
+Organize packages by business feature where it improves maintainability.
+
+Use separate application configuration files for local, development, testing, UAT and production environments.
+
+Never store secrets in configuration files committed to source control.
+
+5. Coding standards and best practices
+
+Follow enterprise-level Java coding standards.
+
+Implement:
+
+* SOLID principles.
+* Clean Code principles.
+* Separation of concerns.
+* Constructor-based dependency injection.
+* Meaningful class and method names.
+* Appropriate interfaces and abstractions.
+* DTO-based API contracts.
+* Entity-to-DTO mapping.
+* Proper transaction management.
+* Global exception handling.
+* Standardized error responses.
+* Input validation.
+* Pagination, sorting and filtering.
+* Structured logging.
+* API versioning where necessary.
+
+Avoid:
+
+* Field-based dependency injection.
+* Hardcoded configuration values.
+* Exposing database entities directly through APIs.
+* Unnecessary service interfaces.
+* Circular dependencies.
+* Duplicate code.
+* Large controller classes.
+* Overengineered abstractions.
+* Sharing business entities across microservices.
+
+Explain important Java annotations and design patterns when introducing them.
+
+6. Database design
+
+Analyse the reference project’s database implementation.
+
+Design appropriate database schemas for the new business requirements.
+
+Implement:
+
+* Independent database or schema ownership per microservice.
+* Database migration scripts.
+* Primary and foreign keys within service boundaries.
+* Appropriate indexing.
+* Audit fields.
+* Transaction management.
+* Optimistic locking where necessary.
+* Efficient query implementation.
+
+Avoid direct access to another microservice’s database.
+
+Explain JPA relationships, lazy loading, eager loading and the N+1 query problem with practical examples.
+
+7. REST API development
+
+Implement RESTful APIs using standard HTTP methods and status codes.
+
+Include:
+
+* GET, POST, PUT, PATCH and DELETE operations where appropriate.
+* Request and response DTOs.
+* Request validation.
+* Pagination and filtering.
+* Consistent error response structure.
+* Swagger documentation.
+* Example JSON requests and responses.
+* Correlation IDs.
+* Idempotency for operations that require it.
+
+Ensure the APIs can be easily consumed by an Angular frontend application.
+
+Provide TypeScript interfaces for important API contracts where useful.
+
+8. Microservices communication
+
+Implement synchronous communication using Spring HTTP Service Clients, RestClient, WebClient or the approved approach from the reference project.
+
+Introduce asynchronous communication using Kafka or RabbitMQ only when there is a clear business requirement.
+
+Implement appropriate:
+
+* Connection and response timeouts.
+* Circuit breakers.
+* Retry policies for safe operations.
+* Error propagation.
+* Correlation IDs.
+* Distributed tracing.
+
+Explain how to handle service failures, distributed transactions and eventual consistency.
+
+Avoid introducing unnecessary infrastructure.
+
+9. Security implementation
+
+Implement enterprise-level security using Spring Security.
+
+Integrate with the existing identity provider if available.
+
+Include:
+
+* OAuth2 and OpenID Connect.
+* JWT validation.
+* Role-based access control.
+* Method-level authorization.
+* CORS configuration for Angular.
+* Secure configuration management.
+* Input validation.
+* Protection against common OWASP vulnerabilities.
+* Sensitive data masking in logs.
+* Dependency vulnerability scanning.
+
+Enforce authorization within individual microservices, not only at the API Gateway.
+
+Do not implement a custom authentication server unless explicitly required.
+
+10. Testing strategy
+
+Create comprehensive automated tests using JUnit 5, Mockito and Spring Boot testing utilities.
+
+Include:
+
+* Controller tests.
+* Service tests.
+* Repository tests.
+* Validation tests.
+* Exception handling tests.
+* Security tests.
+* Integration tests using Testcontainers.
+* API contract tests where appropriate.
+* Positive and negative scenarios.
+* Inter-service failure scenarios.
+
+Configure JaCoCo for code coverage and SonarQube integration.
+
+Target at least 80% meaningful code coverage, subject to organizational standards.
+
+Do not create superficial tests solely to increase coverage.
+
+11. DevOps and deployment
+
+Create the necessary configuration for:
+
+* Maven build.
+* Dockerfile for each microservice.
+* Docker Compose for local development.
+* Environment variables.
+* CI/CD pipeline.
+* Health and readiness checks.
+* Dependency scanning.
+* Code quality checks.
+* Container security.
+* Independent service deployment.
+
+Provide commands to build, run, test and stop each microservice.
+
+Introduce Kubernetes only if the target deployment environment requires it.
+
+12. Beginner-friendly Java learning approach
+
+Since I am new to Java but experienced in Angular and TypeScript, explain Java concepts by comparing them with familiar Angular concepts wherever applicable.
+
+For every major implementation, explain:
+
+1. What we are implementing.
+2. Why it is required.
+3. How it works internally.
+4. Which Java and Spring Boot concepts are involved.
+5. How it compares with Angular or TypeScript.
+6. How to execute and test it.
+7. Common mistakes and how to avoid them.
+
+Explain important annotations such as:
+
+* @SpringBootApplication
+* @RestController
+* @RequestMapping
+* @Service
+* @Repository
+* @Component
+* @Configuration
+* @Bean
+* @Entity
+* @Transactional
+* @Valid
+* @ControllerAdvice
+
+Do not assume that I already understand Java-specific terminology.
+
+13. Implementation phases
+
+Execute the project in the following phases:
+
+Phase 1: Reference project analysis.
+
+Phase 2: Business requirements and microservices architecture design.
+
+Phase 3: Project initialization and Maven configuration.
+
+Phase 4: First business microservice with a complete CRUD implementation.
+
+Phase 5: Database integration and migration scripts.
+
+Phase 6: API Gateway and security integration.
+
+Phase 7: Additional business microservices.
+
+Phase 8: Inter-service communication and fault tolerance.
+
+Phase 9: Unit, integration and security testing.
+
+Phase 10: Logging, monitoring and distributed tracing.
+
+Phase 11: Docker and CI/CD configuration.
+
+Phase 12: Final architecture review, security review and documentation.
+
+Complete one phase at a time.
+
+After each phase:
+
+* Explain what has been implemented.
+* List the files created or modified.
+* Explain the important code.
+* Provide execution commands.
+* Run the available build and tests.
+* Report actual build and test results.
+* Identify pending items.
+* Wait for my approval before proceeding.
+
+14. Documentation
+
+Maintain the following documentation throughout development:
+
+* README.md
+* REFERENCE_PROJECT_ANALYSIS.md
+* ARCHITECTURE.md
+* DEVELOPMENT_GUIDE.md
+* API_DOCUMENTATION.md
+* DATABASE_DESIGN.md
+* TESTING_GUIDE.md
+* DEPLOYMENT_GUIDE.md
+* IMPLEMENTATION_PROGRESS.md
+
+Include architecture decisions, assumptions, known limitations and setup instructions.
+
+15. Important instructions
+
+* Create the new project in a separate directory.
+* Keep the existing reference project unchanged.
+* Do not blindly copy the sample project.
+* Preserve approved enterprise coding standards.
+* Do not invent business requirements.
+* Ask for clarification when essential requirements are missing.
+* Do not generate the entire project in a single step.
+* Do not introduce unnecessary microservices or dependencies.
+* Verify dependency compatibility before implementation.
+* Never claim that a build or test has passed without executing it.
+* Prioritize maintainability, security, scalability and testability.
+
+Project inputs
+
+Reference project path: [EXISTING_SAMPLE_PROJECT_PATH]
+
+New project path: [NEW_PROJECT_PATH]
+
+Application name: [APPLICATION_NAME]
+
+Business requirements: [BUSINESS_REQUIREMENTS]
+
+Database: [DATABASE_TYPE]
+
+Base package: [COM.COMPANY.PROJECT]
+
+Deployment environment: [DEPLOYMENT_ENVIRONMENT]
+
+Start now
+
+Start with Phase 1 only.
+
+Analyse the existing reference project, prepare a detailed technical analysis report, identify reusable architectural patterns and recommend improvements.
+
+Ask me for any missing business or technical requirements before proposing the new microservices architecture.
+
+Do not generate implementation code until the analysis and architecture are approved.
