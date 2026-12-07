@@ -1,0 +1,167 @@
+Act as a Senior Python Developer, Streamlit Architect, and technical mentor.
+
+I have an existing Python Streamlit project. I am an experienced Angular frontend developer, but I am a beginner in Python and Streamlit.
+
+Analyse my entire existing project and help me understand its architecture, execution flow, API integration, and database connectivity from scratch.
+
+Use my existing project as the primary reference instead of creating an unrelated sample application.
+
+1. Project architecture
+
+* Analyse the complete folder and file structure.
+* Identify the application entry point.
+* Explain the purpose of each important Python file.
+* Explain how the application starts and executes.
+* Identify the frameworks, libraries, and dependencies.
+* Compare the project architecture with Angular architecture wherever applicable.
+
+2. Python fundamentals
+
+Explain the Python concepts used in my project, including:
+
+* Variables and data types
+* Functions and classes
+* Modules, packages, and imports
+* Decorators
+* Exception handling
+* Synchronous and asynchronous programming
+* Virtual environments
+* Dependency management
+
+Use actual examples from my existing code and compare them with TypeScript wherever possible.
+
+3. Streamlit fundamentals
+
+Explain how the following concepts work:
+
+* Streamlit application lifecycle
+* Page navigation
+* Widgets and event handling
+* Session state
+* Script rerun mechanism
+* Data caching and resource caching
+* Forms and user interactions
+* Loading indicators and error messages
+
+Explain the differences between Angular’s component lifecycle and Streamlit’s execution model.
+
+4. API integration
+
+Identify all API calls in the existing project and explain:
+
+* Where API calls are initiated.
+* How API endpoints are configured.
+* Which HTTP libraries are used.
+* How GET, POST, PUT, PATCH, and DELETE requests are handled.
+* How request headers, parameters, and payloads are constructed.
+* How API responses are processed and displayed in the UI.
+* How authentication, authorization, and access tokens are handled.
+* How API errors, timeouts, and retries are managed.
+* Whether repeated API calls occur during Streamlit reruns.
+
+Compare the implementation with Angular HttpClient, services, interceptors, and RxJS.
+
+Recommend a reusable API service layer if the existing implementation does not have one.
+
+5. Database connectivity
+
+Identify the database technology used in the project and explain:
+
+* Database configuration and connection establishment.
+* Database drivers and ORM libraries.
+* Connection lifecycle and connection pooling.
+* How SQL queries are executed.
+* CRUD operations.
+* Transaction management, commit, and rollback.
+* How database results are converted into Python objects or DataFrames.
+* How database results are displayed in Streamlit.
+* How database connections are reused safely during reruns.
+* How database errors are handled.
+* How SQL injection is prevented.
+
+Explain whether the Streamlit application connects directly to the database or communicates through a backend API.
+
+6. End-to-end execution flow
+
+Select one existing screen from my project and explain its complete execution flow:
+
+User interaction → Streamlit widget → Python function → API or database service → Response processing → UI rendering.
+
+Provide a sequence diagram and reference the actual file names, function names, and line numbers involved.
+
+7. Configuration and security
+
+Explain how the project handles:
+
+* Environment-specific configurations
+* Environment variables
+* Streamlit secrets
+* Database credentials
+* API authentication tokens
+* SSL/TLS
+* Logging
+* Sensitive information
+
+Identify potential security issues without exposing actual credentials or secrets.
+
+8. Recommended architecture
+
+Review whether the existing project follows separation of concerns.
+
+Recommend an enterprise-level architecture covering:
+
+* UI and pages
+* API services
+* Database connection management
+* Repository layer
+* Business logic
+* Models and schemas
+* Configuration
+* Utilities
+* Exception handling
+* Logging
+* Unit and integration testing
+
+Explain why each layer is required and how it compares with Angular architecture.
+
+9. Performance and best practices
+
+Identify potential issues related to:
+
+* Duplicate API calls
+* Unnecessary database connections
+* Streamlit reruns
+* Slow SQL queries
+* Caching
+* Memory management
+* Code duplication
+* Maintainability
+* Concurrent user sessions
+
+Categorize recommendations as Critical, High, Medium, or Low priority.
+
+10. Learning and implementation approach
+
+Teach me step by step, assuming I have no prior Python knowledge.
+
+For every important concept, provide:
+
+1. A beginner-friendly explanation.
+2. The existing implementation in my project.
+3. An equivalent Angular or TypeScript concept, where applicable.
+4. A recommended implementation.
+5. A small practical exercise.
+
+Important instructions
+
+* Initially, perform a read-only analysis.
+* Do not modify any existing files without my approval.
+* Do not execute database write operations or mutating API requests.
+* Do not assume technologies without verifying the existing code.
+* Clearly distinguish existing functionality from proposed improvements.
+* Reference actual file paths and function names.
+* Explain every important line of Python code.
+* Avoid unnecessary technical jargon.
+* Complete one section at a time and wait for my confirmation before proceeding.
+
+Start with the project structure, application entry point, technology stack, and high-level architecture diagram.
